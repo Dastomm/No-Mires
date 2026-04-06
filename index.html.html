@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>No mires</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* CONTENEDOR NORMAL */
+.contenido {
+    max-width: 700px;
+}
+
+/* TITULO — LUZ DEFECTUOSA */
+h1 {
+    font-size: 52px;
+    opacity: 1;
+    transition: opacity 0.05s linear;
+}
+
+/* TEXTOS */
+p {
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+/* EVENTO BLANCO */
+.evento {
+    position: fixed;
+    inset: 0;
+    background: white;
+    color: red;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 90px;
+    font-weight: bold;
+    flex-direction: column;
+    z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenido" id="contenido">
+
+<h1 id="titulo">no mires a otro lado</h1>
+
+<p id="t1">yo siempre estaré ahí, nunca me verás.</p>
+<p id="t2">las demás personas también son yo, no sabes quién.</p>
+<p id="t3">Josue no es quien crees que es.</p>
+<p id="t4">¿queda alguien vivo...?</p>
+
+</div>
+
+<div class="evento" id="evento"></div>
+
+<script>
+
+/* =========================
+   VARIABLES DE CONTROL
+========================= */
+
+let pausado = false;
+let eventosRestantes = 4;
+let eventoAlternador = 0;
+
+
+/* =========================
+   TITULO — PARPADEO DEFECTUOSO
+========================= */
+
+function efectoTitulo() {
+
+    const titulo = document.getElementById("titulo");
+
+    if (pausado) {
+        setTimeout(efectoTitulo, 500);
+        return;
+    }
+
+    // apagón rápido
+    titulo.style.opacity = "0";
+
+    // vuelve casi instantáneo
+    setTimeout(() => {
+        titulo.style.opacity = "1";
+
+        // glitch ocasional
+        if (Math.random() < 0.3) {
+            setTimeout(() => titulo.style.opacity = "0", 60);
+            setTimeout(() => titulo.style.opacity = "1", 120);
+        }
+
+    }, Math.random()*80 + 40);
+
+    // permanece encendido más tiempo
+    const siguiente = Math.random()*2500 + 1200;
+
+    setTimeout(efectoTitulo, siguiente);
+}
+
+efectoTitulo();
+
+
+/* =========================
+   TEXTOS NORMALES
+========================= */
+
+const originales = [
+    "yo siempre estaré ahí, nunca me verás.",
+    "las demás personas también son yo, no sabes quién.",
+    "Josue no es quien crees que es.",
+    "¿queda alguien vivo...?"
+];
+
+const textosBase = [
+    "NoN 0.4",
+    "Nonumans humanos?",
+    "Josue",
+    "mira atras",
+    "yo estoy ahi",
+    "crees que tienes el control?"
+];
+
+let disponibles = [...textosBase];
+
+const elementos = [
+    document.getElementById("t1"),
+    document.getElementById("t2"),
+    document.getElementById("t3"),
+    document.getElementById("t4")
+];
+
+function obtenerTexto() {
+    if (disponibles.length === 0) {
+        disponibles = [...textosBase];
+    }
+    const i = Math.floor(Math.random()*disponibles.length);
+    return disponibles.splice(i,1)[0];
+}
+
+function alterarTexto() {
+
+    if (pausado) return;
+
+    const i = Math.floor(Math.random()*elementos.length);
+    const nuevo = obtenerTexto();
+    elementos[i].textContent = nuevo;
+
+    setTimeout(() => {
+        if (!pausado)
+            elementos[i].textContent = originales[i];
+    }, 3000);
+
+    const siguiente = Math.random()*5000 + 5000;
+    setTimeout(alterarTexto, siguiente);
+}
+
+setTimeout(alterarTexto, 6000);
+
+
+/* =========================
+   EVENTO ESPECIAL
+========================= */
+
+function iniciarEvento() {
+
+    if (eventosRestantes <= 0) return;
+
+    pausado = true;
+    eventosRestantes--;
+
+    const evento = document.getElementById("evento");
+    evento.style.display = "flex";
+
+    if (eventoAlternador % 2 === 0) {
+        evento.innerHTML = "LINEA<br>PUNTO";
+    } else {
+        evento.innerHTML = "Samoano";
+    }
+
+    eventoAlternador++;
+
+    setTimeout(() => {
+        evento.style.display = "none";
+        pausado = false;
+
+        programarEvento();
+    }, 8000);
+}
+
+function programarEvento() {
+    if (eventosRestantes <= 0) return;
+
+    const tiempo = Math.random()*5000 + 15000;
+    setTimeout(iniciarEvento, tiempo);
+}
+
+programarEvento();
+
+</script>
+
+</body>
+</html>
