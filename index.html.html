@@ -18,25 +18,21 @@ body {
     overflow: hidden;
 }
 
-/* CONTENEDOR NORMAL */
 .contenido {
     max-width: 700px;
 }
 
-/* TITULO — LUZ DEFECTUOSA */
 h1 {
     font-size: 52px;
     opacity: 1;
     transition: opacity 0.05s linear;
 }
 
-/* TEXTOS */
 p {
     font-size: 18px;
     margin-top: 25px;
 }
 
-/* EVENTO BLANCO */
 .evento {
     position: fixed;
     inset: 0;
@@ -71,18 +67,9 @@ p {
 
 <script>
 
-/* =========================
-   VARIABLES DE CONTROL
-========================= */
-
 let pausado = false;
 let eventosRestantes = 4;
 let eventoAlternador = 0;
-
-
-/* =========================
-   TITULO — PARPADEO DEFECTUOSO
-========================= */
 
 function efectoTitulo() {
 
@@ -93,14 +80,11 @@ function efectoTitulo() {
         return;
     }
 
-    // apagón rápido
     titulo.style.opacity = "0";
-
-    // vuelve casi instantáneo
+    
     setTimeout(() => {
         titulo.style.opacity = "1";
 
-        // glitch ocasional
         if (Math.random() < 0.3) {
             setTimeout(() => titulo.style.opacity = "0", 60);
             setTimeout(() => titulo.style.opacity = "1", 120);
@@ -108,18 +92,12 @@ function efectoTitulo() {
 
     }, Math.random()*80 + 40);
 
-    // permanece encendido más tiempo
     const siguiente = Math.random()*2500 + 1200;
 
     setTimeout(efectoTitulo, siguiente);
 }
 
 efectoTitulo();
-
-
-/* =========================
-   TEXTOS NORMALES
-========================= */
 
 const originales = [
     "yo siempre estaré ahí, nunca me verás.",
@@ -172,11 +150,6 @@ function alterarTexto() {
 }
 
 setTimeout(alterarTexto, 6000);
-
-
-/* =========================
-   EVENTO ESPECIAL
-========================= */
 
 function iniciarEvento() {
 
